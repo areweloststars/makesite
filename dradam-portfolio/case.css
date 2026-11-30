@@ -357,3 +357,45 @@ body { -webkit-font-smoothing: antialiased; }
 .site-footer { margin-top: 0; border-radius: 0; }
 .ev, .flag, .kind, .p-tag, .ad-tag { letter-spacing: .02em; }
 .fix .new { background: var(--accent); }
+
+.tag-check { display: inline-block; margin-left: 6px; padding: 1px 7px; border: 1px solid currentColor; font-size: 11.5px; font-weight: 600; vertical-align: 2px; color: var(--ink-mute); }
+.lead-p { margin: 0; max-width: 46em; font-size: 16px; color: var(--ink-soft); }
+.assume td { font-variant-numeric: tabular-nums; }
+.card ul a { color: var(--ink-mute); font-size: 13px; }
+
+/* =========================================================
+   2026-11 디자인 재작업 — 시안과 같은 기준(Blue Bottle Coffee): 흰 바탕과 옅은 회색 띠, 산세리프 한 가족,
+   작은 제목, 2px 모서리, 장식 번호·이탤릭 없음. 위의 예전 규칙을 이 블록이 덮어써요.
+   ========================================================= */
+:root {
+  --ink: #141414; --ink-soft: #3a3a38; --ink-mute: #6b6b68;
+  --paper: #ffffff; --cream: #ffffff; --sand: #f4f4f1; --sand-soft: #f4f4f1; --sand-deep: #e1e1dc; --line: #e1e1dc;
+  --accent: #141414; --accent-bg: #f4f4f1;
+  --font-display: var(--font-body); --latin: var(--font-body);
+}
+body { background: var(--paper); letter-spacing: 0; }
+h1, h2, h3 { letter-spacing: 0; }
+.topbar { background: rgba(255, 255, 255, .96); border-bottom: 1px solid var(--line); }
+.topbar .brand { font-weight: 700; letter-spacing: .04em; }
+.topbar nav a { font-weight: 500; letter-spacing: .04em; }
+.btn { min-height: 48px; border-radius: 2px; border-width: 1px; font-size: 14.5px; font-weight: 500; }
+.btn:hover { transform: none; }
+.btn.primary:hover { background: #3a3a38; }
+.cover { background: var(--sand); }
+.cover h1 { font-weight: 600; font-size: clamp(28px, 4.4vw, 48px); line-height: 1.3; letter-spacing: 0; }
+.cover .lede, .cover .meta { color: var(--ink-soft); }
+.kicker { letter-spacing: .08em; color: var(--ink-mute); }
+.section.tint { background: var(--sand); }
+.section.tint + .section:not(.tint), .cover + .section { background: var(--paper); }
+.eyebrow { font-size: 12px; letter-spacing: .08em; color: var(--ink-mute); }
+.eyebrow .num { font-family: var(--font-body); font-style: normal; font-weight: 600; font-size: 12px; letter-spacing: .08em; color: var(--ink-mute); }
+.eyebrow .num::before { content: ""; }
+.section h2 { font-size: clamp(22px, 2.8vw, 30px); font-weight: 600; line-height: 1.4; letter-spacing: 0; }
+.section .sub { font-size: 15px; }
+.sub-h, .card h3, .sum-col h3, .problem h3, .fix h3, .persona h3, .flow h3, .steps h3, .ad-head h3, .principles h3 { font-weight: 600; letter-spacing: 0; }
+.sum-col h3 { font-style: normal; font-size: 13px; letter-spacing: .08em; color: var(--ink-mute); }
+.stat .v, .goal-track span, .fix-no, .flow .when { font-weight: 600; }
+.principles li::before, .problem h3::before { font-style: normal; font-weight: 600; }
+.card, .sum-col, .stat, .fix, .problem, .persona, .caution, .phone, .note, code { border-radius: 2px; }
+.fix .new { background: var(--ink); }
+.site-footer { background: #2c2c2a; }
