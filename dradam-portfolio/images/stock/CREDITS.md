@@ -28,3 +28,6 @@
 - `pink_bottle.jpg` — Brisk Strawberry Melon Iced Tea.jpg · TaurusEmerald · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Brisk_Strawberry_Melon_Iced_Tea.jpg
 - `tea_table.jpg` — Cheese-snack-table-tea-1367306.jpg · pxhere · CC0 · https://commons.wikimedia.org/wiki/File:Cheese-snack-table-tea-1367306.jpg
 - `paper_cup_tea.jpg` — A cup of warm tea.jpg · Fitrah 9131 · CC0 · https://commons.wikimedia.org/wiki/File:A_cup_of_warm_tea.jpg
+- `kabocha.jpg` — DFC 4374 Freshly cut kabocha squash revealing its vibrant orange flesh and seeds ready for market or the kitchen.jpg · PattayaPatrol · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:DFC_4374_Freshly_cut_kabocha_squash_revealing_its_vibrant_orange_flesh_and_seeds_ready_for_market_or_the_kitchen.jpg
+- `tea_pour_glass.jpg` — Drinkey (Unsplash).jpg · Sabri Tuzcu sabrituzcu · CC0 · https://commons.wikimedia.org/wiki/File:Drinkey_(Unsplash).jpg
+

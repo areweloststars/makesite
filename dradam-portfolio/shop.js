@@ -1,68 +1,37 @@
 /* =========================================================
-   [수정] 상품 정보 — 2026년 10월 원본 자사몰 화면 기준
-   - 가격이나 이름을 여기서 바꾸면 카드가 전부 함께 바뀌어요.
-   - 실제 사진을 쓰려면 images 폴더에 "id.jpg"(예: pink.jpg)를 넣으세요.
-   - [확인 필요] 옐로=라인지킴, 까미=버닝지킴은 세트 배너를 보고 추정한 짝이에요.
+   [수정] 닥터아담 시안 데이터와 공통 화면 코드 (mockup.html, product.html, checkout.html)
+   - 상품·가격·이름을 여기서 바꾸면 카드, 장바구니, 주문서가 함께 바뀌어요.
+   - 상품은 모두 가상이에요. 원료 설명은 조사한 사실과 출처만 써요.
    ========================================================= */
 const PRODUCTS = {
-  pink:   { tone: 'pink',   short: '핑키',   nick: '핑키', line: '당당지킴', name: '슈가오프 레시피',      sub: '슈가오프 레시피',     price: 19800, was: 32000,  flags: ['BEST'],   tags: ['약국 입점'],            when: '단 게 자꾸 당길 때', page: 'product.html' },
-  yellow: { tone: 'yellow', short: '옐로',   nick: '옐로', line: '라인지킴', name: '호박녹차 가뿐 레시피', sub: '호박녹차 가뿐 레시피', price: 19800, was: 32000,  flags: ['BEST'],   tags: [],                       when: '아침 붓기가 신경 쓰일 때' },
-  black:  { tone: 'black',  short: '까미',   nick: '까미', line: '버닝지킴', name: '블랙번 레시피',      sub: '블랙번 레시피',     price: 19800, was: 32000,  flags: ['BEST'],   tags: [],                       when: '식단 관리 중일 때' },
-  moon:   { tone: 'moon',   short: '달밤', name: '달밤 단잠 레시피',     sub: '단잠 레시피',          price: 19800, was: 32000,  flags: ['신제품'], tags: ['GABA', '국산 원물'],    when: '잠들기 전 한 잔' },
-  lemon:  { tone: 'lemon',  short: '레몬클렌즈', name: '무당 레몬클렌즈 레시피',   sub: '무당 레시피',          price: 19800, was: 32000,  flags: [],         tags: ['HOT'],                  when: '상큼한 한 잔이 필요할 때' },
-  pet:    { tone: 'pet',    short: '지킴차',   shape: 'bottle', name: '당당한 지킴차 PET', sub: '',           price: 13800, was: 16250,  flags: ['신제품'], tags: ['식후 혈당 기능성'], when: '밖에서 바로 마실 때' },
-  shake:  { tone: 'shake',  short: '지킴쉐이크', name: '지킴쉐이크 인절미 초코 크런치', sub: '인절미 초코 크런치', price: 23800, was: null, flags: [], tags: ['선착순 100원딜', '고단백 26g'], when: '한 끼를 가볍게' },
-  set3:   { tones: ['yellow', 'pink', 'black'], name: '지킴차 3종 우리가족 건강세트', price: 50200, was: 96000, flags: ['BEST'], tags: [], when: '핑키·옐로·까미를 한 번에' },
-  set5:   { tones: ['lemon', 'yellow', 'pink', 'black', 'moon'], name: '지킴차 5종 세트', price: 79800, was: 160000, flags: [], tags: ['선물 추천'], when: '슈가오프·레몬클렌즈·호박녹차·블랙번·달밤' },
+  yellow: { tone: 'yellow', nick: '옐로', line: '아침 근무 전', name: '호박 녹차',       made: '단호박 · 녹차',                     caffeine: '카페인 있음', price: 19800, was: 32000, flags: ['BEST'], when: '일을 시작하기 전 한 잔' },
+  pink:   { tone: 'pink',   nick: '핑키', line: '오후 근무 전', name: '바나바 수국잎차', made: '바나바잎 · 돼지감자 · 여주 · 수국잎', caffeine: '무카페인',    price: 19800, was: 32000, flags: ['BEST'], when: '점심 뒤, 단 디저트 대신', page: 'product.html' },
+  black:  { tone: 'black',  nick: '차코', line: '단 음료 대신', name: '검은콩 보리차',   made: '검은콩 · 볶은 보리',               caffeine: '무카페인',    price: 19800, was: 32000, flags: [],       when: '물처럼 자주, 달지 않게' },
+  moon:   { tone: 'moon',   nick: '보라', line: '잠들기 전',    name: '캐모마일 대추차', made: '캐모마일 · 대추',                  caffeine: '무카페인',    price: 19800, was: 32000, flags: ['NEW'],  when: '하루를 마무리하는 한 잔' },
+  set3:   { tone: 'yellow', nick: '',     line: '하루 세 잔',   name: '하루 루틴 세트',   made: '옐로 · 핑키 · 보라',               caffeine: '',            price: 59400, was: null,  flags: [],       when: '아침 근무 전 · 오후 근무 전 · 잠들기 전' },
 };
+/* 예전 주소(?items=set5)로 들어와도 열리게 */
+PRODUCTS.set5 = PRODUCTS.set3;
 
-/* [수정] 상품 사진 — 그림(SVG) 대신 Wikimedia Commons 자유 라이선스 찻잔·음료 사진 (출처 images/stock/CREDITS.md).
-   실제 상품 사진이 아니라 차의 분위기를 보여 주는 사진이에요. 지원서용으로 실제 상품 사진을 쓰려면
-   images 폴더에 "id.jpg"(예: pink.jpg)를 넣고 PRODUCT_PHOTOS를 true로 바꾸세요 (공개 사이트에는 올리지 않기). */
+/* [수정] 상품 사진 — Wikimedia Commons 자유 라이선스 원물·찻잔 사진 (출처 images/stock/CREDITS.md).
+   상품 사진이 아니라 원물과 차를 보여 주는 사진이에요. 실제 상품 사진을 쓰려면 images 폴더에
+   "id.jpg"(예: pink.jpg)를 넣고 PRODUCT_PHOTOS를 true로 바꾸세요 (공개 사이트에는 올리지 않기). */
 const PRODUCT_PHOTOS = false;
 const PHOTO = {
+  yellow: ['kabocha.jpg', '반으로 자른 단호박'],
   pink:   ['herbal_glass.jpg', '유리잔에 담긴 황금빛 허브차'],
-  yellow: ['green_tea.jpg', '흰 찻잔에 담긴 연둣빛 녹차'],
   black:  ['barley_tea.jpg', '유리 머그에 담긴 보리차와 볶은 보리'],
-  moon:   ['herbal_bowl.jpg', '유리 찻잔에 담긴 허브차를 위에서 본 모습'],
-  lemon:  ['lemon_water.jpg', '레몬 조각을 띄운 따뜻한 물'],
-  pet:    ['pink_bottle.jpg', '병에 담긴 분홍빛 아이스티'],
-  shake:  ['milkshake.jpg', '유리잔에 담긴 스무디'],
+  moon:   ['herbal_bag.jpg', '티백과 함께 놓인 허브차 한 잔'],
   set3:   ['tea_table.jpg', '찻잔과 간식이 놓인 테이블'],
-  set5:   ['teapot.jpg', '나무 탁자 위 찻주전자와 찻잔'],
 };
 
-/* [수정] 고민 퀴즈 — 버튼 문구, 추천 상품, 추천 시간(time), 같이 마시면 좋은 차(pair) */
-const CONCERNS = [
-  { id: 'sugar', label: '단 게 자꾸 당겨요',            pick: 'pink',   time: 'pm',    pair: 'moon',   why: '점심 뒤 오후 근무를 시작하기 전, 단 디저트 대신 한 잔. 바나바잎·돼지감자·여주·수국잎을 담은 레시피예요.' },
-  { id: 'swell', label: '아침 붓기가 신경 쓰여요',       pick: 'yellow', time: 'am',    pair: 'pink',   why: '호박과 녹차로 만든 고소한 레시피예요. 아침 근무 전 한 잔으로 하루를 시작해 보세요.' },
-  { id: 'diet',  label: '식단 관리 중이에요',            pick: 'black',  time: 'pm',    pair: 'shake',  why: '식단을 관리하는 날, 오후 근무 전 루틴에 넣기 좋은 블랙번 레시피예요.' },
-  { id: 'sleep', label: '잠들기가 어려워요',             pick: 'moon',   time: 'night', pair: 'yellow', why: '하루를 마무리하는 잠들기 전 한 잔. GABA를 담은 신제품 단잠 레시피예요.' },
-  { id: 'fresh', label: '상큼하게 기분 전환하고 싶어요', pick: 'lemon',  time: 'pm',    pair: 'set3',   why: '설탕을 넣지 않은 상큼한 레몬 레시피예요. 오후 근무 전 가볍게 마시기 좋아요.' },
-];
-
-/* [수정] 퀴즈 2단계 — 마실 때 (브랜드 방향: 아침 근무 전 · 오후 근무 전 · 잠들기 전) */
-const TIMES = [
-  { id: 'am',    label: '아침 근무 전' },
-  { id: 'pm',    label: '오후 근무 전' },
-  { id: 'night', label: '잠들기 전' },
-];
-
-/* [수정] 후기 영상 자리 — 실제 고객 영상을 받으면 제목을 바꾸세요 */
-const REELS = [
-  { tone: 'yellow', title: '아침 근무 전 한 잔',        when: '옐로 · 출근 직후', img: 'desk_tea.jpg', alt: '노트북 옆에 놓인 차 한 잔' },
-  { tone: 'pink',   title: '오후 근무 전, 디저트 대신', when: '핑키 · 점심 뒤', img: 'herbal_saucer.jpg', alt: '받침 위 유리 찻잔에 담긴 허브차' },
-  { tone: 'moon',   title: '잠들기 전 마지막 한 잔',    when: '달밤 · 밤', img: 'herbal_bag.jpg', alt: '티백과 함께 놓인 허브차 한 잔' },
-  { tone: 'black',  title: '책상 위 오후 루틴',         when: '까미 · 오후', img: 'paper_cup_tea.jpg', alt: '종이컵에 담긴 따뜻한 차' },
-];
-
-/* [수정] 하루 루틴 — 마실 때, 차, 원료 효능·연구 결과와 근거
-   표현 기준(사용자 결정 2026-10-31, 식품표시광고법 제8조): 주어는 원료(인정받은 원료 형태 그대로),
-   식약처 인정 기능성은 인정 문구 그대로, 인정되지 않은 내용은 '~했다는 연구 결과가 있어요' + 조건(섭취량·기간·대상).
-   질병 이름은 쓰지 않고, 화면에 '일반 식품이라 한 잔의 효과를 뜻하지 않아요' 안내를 함께 둬요. */
-const ROUTINE = [
-  { time: '아침 근무 전', pick: 'yellow', line: '회사에 도착해 일을 시작하기 전',
-    effects: [
+/* [수정] 가치로 고르기 — 한국 사람들이 중요하게 여기는 것(조사: index.html#values)과 그에 맞는 한 잔.
+   표현 기준(식품표시광고법 제8조): 한 잔의 효과를 약속하지 않아요. 원료에 대해 식약처가 인정한 문구는 그대로,
+   그 밖의 내용은 연구 조건과 함께 '연구 결과가 있어요'로 옮겨요. '노화방지'·'저속노화'는 식품 광고에 쓰지 않아요. */
+const VALUES = [
+  { id: 'work',  alias: ['swell'], label: '일', title: '일이 잘 풀리는 하루', pick: 'yellow',
+    lead: '자리에 앉아 일을 시작하기 전, 고소한 한 잔으로 하루를 열어요.',
+    facts: [
       '녹차에는 카페인과 L-테아닌이 함께 들어 있어요. 카페인 40mg과 L-테아닌 97mg을 함께 먹은 성인에게서 주의를 옮겨 가는 과제의 정확도와 또렷함이 높아졌다는 연구 결과가 있어요.',
       'L-테아닌은 식약처가 ‘스트레스로 인한 긴장 완화에 도움을 줄 수 있음’으로 인정한 기능성 원료예요.',
     ],
@@ -70,244 +39,100 @@ const ROUTINE = [
       { s: 'Giesbrecht 외, 2010', u: 'https://www.researchgate.net/publication/47643925_The_combination_of_L-theanine_and_caffeine_improves_cognitive_performance_and_increases_subjective_alertness' },
       { s: '하이닥 · L-테아닌', u: 'https://news.hidoc.co.kr/news/articleView.html?idxno=26234' },
     ] },
-  { time: '오후 근무 전', pick: 'pink', line: '점심을 먹고 자리로 돌아와',
-    effects: [
+  { id: 'skin',  alias: ['sugar'], label: '피부', title: '거울 앞에서 편안한 얼굴', pick: 'pink',
+    lead: '점심 뒤 단 디저트가 당길 때, 설탕 없이 은은하게 단 수국잎차로 바꿔요.',
+    facts: [
+      '수국잎 열수추출물은 식약처가 ‘피부 보습에 도움을 줄 수 있음’, ‘자외선에 의한 피부 손상으로부터 피부 건강 유지에 도움을 줄 수 있음’으로 인정한 기능성 원료예요.',
       '바나바잎 추출물과 미숙여주주정추출분말은 식약처가 ‘식후 혈당 상승 억제에 도움을 줄 수 있음’으로 인정한 기능성 원료예요.',
-      '돼지감자에는 이눌린이 들어 있어요. 이눌린/치커리추출물은 식약처가 ‘배변 활동 원활에 도움을 줄 수 있음’ 등으로 인정한 기능성 원료예요.',
     ],
     srcs: [
+      { s: '코스모닝 · 수국잎 열수추출물', u: 'https://www.cosmorning.com/news/article.html?no=42983' },
       { s: '약사공론 · 바나바잎 추출물', u: 'https://www.kpanews.co.kr/news/articleView.html?idxno=536999' },
       { s: '팜뉴스 · 미숙여주주정추출분말', u: 'https://www.pharmnews.com/news/articleView.html?idxno=102247' },
-      { s: '식약처 · 이눌린/치커리추출물', u: 'https://www.khff.or.kr/assets/extra/hfood/01.pdf' },
-      { s: '농촌진흥청 · 돼지감자의 이눌린', u: 'https://www.rda.go.kr/board/board.do?boardId=farmprmninfo&prgId=day_farmprmninfoEntry&mode=updateCnt&dataNo=100000759712' },
     ] },
-  { time: '잠들기 전', pick: 'moon', line: '하루를 마무리하며',
-    effects: [
-      '잠들기 어려운 성인이 GABA를 하루 300mg씩 4주 먹었을 때 잠드는 데 걸리는 시간이 줄었다는 연구 결과가 있어요.',
+  { id: 'age',   alias: ['diet', 'fresh'], label: '나이', title: '10년 뒤에도 지금처럼', pick: 'black',
+    lead: '달지 않고 카페인이 없어서, 단 음료가 생각날 때마다 물처럼 마셔요.',
+    facts: [
+      '세계보건기구(WHO)는 설탕 같은 유리당을 하루 섭취 열량의 10% 아래로 줄이라고 권고해요. 이 차에는 설탕을 넣지 않았어요.',
+      '보리차는 볶은 보리를 우린 차라 카페인이 없어요. 검은콩 껍질에는 안토시아닌이 들어 있어요.',
     ],
     srcs: [
-      { s: 'Byun 외, 2018', u: 'https://www.thejcn.com/pdf/10.3988/jcn.2018.14.3.291' },
+      { s: 'WHO · 당류 섭취 권고', u: 'https://www.who.int/news/item/04-03-2015-who-calls-on-countries-to-reduce-sugars-intake-among-adults-and-children' },
+      { s: '위키트리 · 보리차', u: 'https://www.wikitree.co.kr/articles/1028086' },
+      { s: 'YTN · 검은콩 안토시아닌', u: 'https://www.ytn.co.kr/_ln/0115_202310051839268866' },
+    ] },
+  { id: 'sleep', alias: [], label: '잠', title: '내일을 위한 밤', pick: 'moon',
+    lead: '카페인이 없는 캐모마일과 대추로 하루를 마무리해요.',
+    facts: [
+      '잠을 잘 못 자던 산후 여성 80명이 캐모마일 차를 2주 동안 마셨을 때 수면 관련 점수가 나아졌다는 연구 결과가 있어요. 4주 뒤에는 차이가 없었어요.',
+      '캐모마일 차는 찻잎이 아니라 꽃을 우린 허브차라 카페인이 없어요.',
+    ],
+    srcs: [
+      { s: 'Chang·Chen, 2016', u: 'https://pubmed.ncbi.nlm.nih.gov/26483209/' },
+      { s: 'Sleep Foundation · 캐모마일', u: 'https://www.sleepfoundation.org/sleep-aids/does-chamomile-tea-make-you-sleep' },
     ] },
 ];
+const valueOf = id => VALUES.find(v => v.id === id || v.alias.includes(id));
 
-/* [수정] 제품 그림 색: body 파우치 몸통, ink 파우치에 인쇄된 글자 */
-const TONES = {
-  pink:   { body: '#e3a1ae', ink: '#5a1a2e' },
-  yellow: { body: '#e6b04a', ink: '#432c06' },
-  black:  { body: '#2b2320', ink: '#eadfcf' },
-  moon:   { body: '#54489a', ink: '#eeeaff' },
-  lemon:  { body: '#e0ce62', ink: '#443c0a' },
-  pet:    { body: '#eba8b4', ink: '#5a1a2e' },
-  shake:  { body: '#9cbfe2', ink: '#14365a' },
-};
+/* [수정] 하루 루틴 세 잔 (정기배송 묶음) */
+const ROUTINE = [
+  { time: '아침 근무 전', pick: 'yellow' },
+  { time: '오후 근무 전', pick: 'pink' },
+  { time: '잠들기 전',    pick: 'moon' },
+];
 
-/* ===== 여기부터는 화면을 그리는 공통 코드예요 (mockup.html, product.html) ===== */
-const CREST_PATHS = '<path d="M20 2 36 8v14c0 11-8 19-16 22C12 41 4 33 4 22V8z"/><path d="M20 13c3 3 3 8 0 11-3-3-3-8 0-11z"/><path d="M13 20c4-1 6 1 7 4-4 1-6-1-7-4z"/><path d="M27 20c-4-1-6 1-7 4 4 1 6-1 7-4z"/>';
-const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
+/* [수정] 예시 후기 — 모두 가상이에요. 실제 고객 후기를 받으면 바꿔요.
+   몸의 변화를 말하는 체험담은 넣지 않아요(체험기 광고는 소비자 기만 광고가 될 수 있어요). 맛·습관·배송만 적어요. */
+const REVIEWS = [
+  { pick: 'yellow', stars: 5, who: '30대 · 회사원',   text: '출근해서 컴퓨터 켜는 동안 한 잔 우려요. 고소해서 아침 커피 한 잔을 이걸로 바꿨어요.' },
+  { pick: 'pink',   stars: 5, who: '20대 · 디자이너', text: '점심 먹고 카페 가는 대신 자리에서 마셔요. 설탕 없이도 은은하게 달아서 신기해요.' },
+  { pick: 'moon',   stars: 4, who: '40대 · 자영업',   text: '정기배송이라 떨어질 걱정이 없어요. 4주마다 알아서 오고, 바쁜 달엔 한 번 건너뛰었어요.' },
+  { pick: 'black',  stars: 5, who: '30대 · 개발자',   text: '탄산음료 대신 텀블러에 담아 다녀요. 약속한 시간 전에 도착해서 좋았어요.' },
+];
+
+/* ===== 여기부터는 화면을 그리는 공통 코드예요 ===== */
 const ARROW = '<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
-
 const $ = id => document.getElementById(id);
 const won = n => n.toLocaleString('ko-KR') + '원';
 const off = p => (p.was ? Math.round((1 - p.price / p.was) * 100) : 0);
 
-/* 두 색을 t 비율로 섞어요 (그림자·하이라이트 계산용) */
-function mix(a, b, t) {
-  const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16);
-  const c = s => Math.round(((pa >> s) & 255) + ((((pb >> s) & 255) - ((pa >> s) & 255)) * t));
-  return '#' + ((1 << 24) | (c(16) << 16) | (c(8) << 8) | c(0)).toString(16).slice(1);
-}
-
-let uid = 0;
-const POUCH = 'M34 10Q34 4 40 4H200Q206 4 206 10L214 288Q214 300 202 300H38Q26 300 26 288Z';
-
-/* 스탠드 파우치: 몸통 음영, 윗부분 실링, 지퍼, 바닥 접힘, 반사광, 인쇄된 라벨 */
-function pouchSVG(tone, title, sub) {
-  const T = TONES[tone], id = 'pk' + (++uid);
-  const hi = mix(T.body, '#ffffff', .32), lo = mix(T.body, '#000000', .18), lo2 = mix(T.body, '#000000', .32);
-  const fs = Math.min(34, Math.floor(148 / Math.max(title.length, 3)));
-  return `<svg class="pk" viewBox="0 0 240 304" aria-hidden="true">
-  <defs>
-    <linearGradient id="${id}x" x1="0" x2="1"><stop offset="0" stop-color="${lo2}"/><stop offset=".08" stop-color="${lo}"/><stop offset=".25" stop-color="${hi}"/><stop offset=".42" stop-color="${T.body}"/><stop offset=".8" stop-color="${T.body}"/><stop offset=".94" stop-color="${lo}"/><stop offset="1" stop-color="${lo2}"/></linearGradient>
-    <linearGradient id="${id}y" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".24"/><stop offset=".15" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
-    <linearGradient id="${id}h" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <clipPath id="${id}c"><path d="${POUCH}"/></clipPath>
-  </defs>
-  <g clip-path="url(#${id}c)">
-    <rect width="240" height="304" fill="url(#${id}x)"/>
-    <rect width="240" height="304" fill="url(#${id}y)"/>
-    <rect width="240" height="30" fill="#000" opacity=".07"/>
-    <path d="M26 30H214" stroke="#000" stroke-opacity=".16"/>
-    <path d="M26 42H214" stroke="#000" stroke-opacity=".2" stroke-width="2.2"/>
-    <path d="M26 45.5H214" stroke="#fff" stroke-opacity=".3"/>
-    <rect x="50" y="8" width="22" height="288" fill="url(#${id}h)" opacity=".7"/>
-    <path d="M192 56Q202 160 190 268" stroke="#000" stroke-opacity=".06" stroke-width="9" fill="none"/>
-    <path d="M18 262Q120 284 222 262L226 304H14Z" fill="#000" opacity=".1"/>
-    <path d="M22 262Q120 284 218 262" stroke="#fff" stroke-opacity=".28" fill="none"/>
-  </g>
-  <path d="${POUCH}" fill="none" stroke="#000" stroke-opacity=".14"/>
-  <g fill="${T.ink}" text-anchor="middle">
-    <rect x="58" y="62" width="124" height="184" rx="3" fill="none" stroke="${T.ink}" stroke-opacity=".3"/>
-    <text x="120" y="88" font-family="'Instrument Serif', serif" font-style="italic" font-size="18">Dr.Adam</text>
-    <g transform="translate(109 98) scale(.55)" fill="none" stroke="${T.ink}" stroke-width="2.4" stroke-linejoin="round">${CREST_PATHS}</g>
-    <text x="120" y="166" font-family="'Noto Serif KR', serif" font-weight="600" font-size="${fs}" letter-spacing="-1">${title}</text>
-    ${sub ? `<text x="120" y="190" font-family="'Pretendard Variable', sans-serif" font-size="10.5" font-weight="600" opacity=".88">${sub}</text>` : ''}
-    <path d="M102 207H138" stroke="${T.ink}" stroke-opacity=".45"/>
-    <text x="120" y="225" font-family="'Pretendard Variable', sans-serif" font-size="7" font-weight="700" letter-spacing="2.4" opacity=".85">JIKIM TEA</text>
-    <text x="120" y="236" font-family="'Pretendard Variable', sans-serif" font-size="6.4" letter-spacing="1.6" opacity=".7">HERBAL INFUSION</text>
-  </g>
-</svg>`;
-}
-
-/* PET 병: 뚜껑, 찻빛 음료, 유리 반사광, 라벨 */
-function bottleSVG(tone) {
-  const T = TONES[tone], id = 'bt' + (++uid);
-  const shape = 'M46 40H74V54Q74 62 82 70Q98 86 98 110V292Q98 306 84 306H36Q22 306 22 292V110Q22 86 38 70Q46 62 46 54Z';
-  return `<svg class="pk pk-bottle" viewBox="0 0 120 312" aria-hidden="true">
-  <defs>
-    <linearGradient id="${id}t" x2="0" y2="1"><stop offset="0" stop-color="#d79a52"/><stop offset="1" stop-color="#9a5f26"/></linearGradient>
-    <linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".2" stop-color="#fff" stop-opacity=".35"/><stop offset=".32" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
-    <clipPath id="${id}c"><path d="${shape}"/></clipPath>
-  </defs>
-  <g clip-path="url(#${id}c)">
-    <rect width="120" height="312" fill="#f3e6d6" opacity=".55"/>
-    <rect y="96" width="120" height="216" fill="url(#${id}t)"/>
-    <rect y="140" width="120" height="104" fill="${T.body}"/>
-    <rect width="120" height="312" fill="url(#${id}g)"/>
-  </g>
-  <path d="${shape}" fill="none" stroke="#000" stroke-opacity=".16"/>
-  <rect x="42" y="8" width="36" height="34" rx="5" fill="${mix(T.body, '#000000', .45)}"/>
-  <path d="M46 14V38M52 14V38M58 14V38M64 14V38M70 14V38M74 14V38" stroke="#fff" stroke-opacity=".14"/>
-  <g fill="${T.ink}" text-anchor="middle">
-    <text x="60" y="166" font-family="'Instrument Serif', serif" font-style="italic" font-size="12">Dr.Adam</text>
-    <text x="60" y="194" font-family="'Noto Serif KR', serif" font-weight="600" font-size="16" letter-spacing="-.5">지킴차</text>
-    <text x="60" y="210" font-family="'Pretendard Variable', sans-serif" font-size="6.5" font-weight="700" letter-spacing="1.6">JIKIM TEA</text>
-    <text x="60" y="228" font-family="'Pretendard Variable', sans-serif" font-size="7" font-weight="600" opacity=".85">500ml PET</text>
-  </g>
-</svg>`;
-}
-
-/* 상품 하나의 그림 (세트는 파우치 여러 개) */
-function packshot(id) {
-  const p = PRODUCTS[id];
-  if (p.tones) return `<div class="pk-row">${p.tones.map(t => pouchSVG(t, PRODUCTS[Object.keys(PRODUCTS).find(k => PRODUCTS[k].tone === t)].short, '')).join('')}</div>`;
-  if (p.shape === 'bottle') return bottleSVG(p.tone);
-  return pouchSVG(p.tone, p.short, p.sub);
-}
-
-/* 찻잔: 받침, 찻빛, 김 */
-const CUP = `<svg class="cup" viewBox="0 0 220 176" aria-hidden="true">
-  <defs>
-    <linearGradient id="cupb" x1="0" x2="1"><stop offset="0" stop-color="#d9cfc1"/><stop offset=".3" stop-color="#fbf8f2"/><stop offset=".7" stop-color="#efe8dc"/><stop offset="1" stop-color="#cfc3b2"/></linearGradient>
-    <radialGradient id="cupt" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#d49a55"/><stop offset=".7" stop-color="#a8692c"/><stop offset="1" stop-color="#7f4c1d"/></radialGradient>
-  </defs>
-  <ellipse cx="110" cy="160" rx="96" ry="12" fill="#000" opacity=".12"/>
-  <ellipse cx="110" cy="150" rx="92" ry="17" fill="#f4efe6" stroke="#d6cbbb"/>
-  <ellipse cx="110" cy="148" rx="60" ry="9" fill="#000" opacity=".06"/>
-  <path d="M178 82Q208 80 206 104Q204 126 170 122" fill="none" stroke="#e6ddd0" stroke-width="10" stroke-linecap="round"/>
-  <path d="M40 66Q42 140 110 144Q178 140 180 66Z" fill="url(#cupb)"/>
-  <ellipse cx="110" cy="66" rx="70" ry="14" fill="#fbf8f2" stroke="#d6cbbb"/>
-  <ellipse cx="110" cy="68" rx="62" ry="10.5" fill="url(#cupt)"/>
-  <ellipse cx="92" cy="65" rx="20" ry="3" fill="#fff" opacity=".35"/>
-  <g class="steam" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity=".85">
-    <path d="M94 50C86 38 102 30 94 16"/><path d="M114 48C106 34 124 26 114 8"/><path d="M134 50C128 40 140 32 134 20"/>
-  </g>
-</svg>`;
-
-/* 잎 하나: 길이 l, 너비 w (원점에서 위로 자라요) */
-function leafPath(l, w) {
-  return `M0 0C${w * .62} ${-l * .22} ${w * .58} ${-l * .74} 0 ${-l}C${-w * .58} ${-l * .74} ${-w * .62} ${-l * .22} 0 0Z`;
-}
-function leaf(x, y, l, w, deg, cls = '') {
-  return `<g transform="translate(${x} ${y}) rotate(${deg})"${cls ? ` class="${cls}"` : ''}><path d="${leafPath(l, w)}"/><path class="vein" d="M0 -2V${-l * .94}"/></g>`;
-}
-
-/* 바나바잎 가지 (히어로 장식) */
-const SPRIG = `<svg class="sprig" viewBox="0 0 180 120" aria-hidden="true">
-  <defs><linearGradient id="lf" x1="0" x2="1"><stop offset="0" stop-color="#5f7a4c"/><stop offset="1" stop-color="#8aa572"/></linearGradient></defs>
-  <path d="M8 104C56 92 104 70 168 22" fill="none" stroke="#6b5a3e" stroke-width="2.4" stroke-linecap="round"/>
-  <g fill="url(#lf)" stroke="#4f6a3e" stroke-width=".8">
-    ${leaf(46, 92, 46, 22, -40)}${leaf(70, 82, 50, 24, 62)}${leaf(102, 66, 52, 25, -28)}${leaf(128, 50, 48, 23, 70)}${leaf(156, 32, 40, 20, -10)}
-  </g>
-  <style>.sprig .vein{stroke:#dfe8d2;stroke-opacity:.7;fill:none}</style>
-</svg>`;
-
-/* 톱니 가장자리 잎 (수국잎) */
-function serratedLeaf(l, w, teeth) {
-  const pts = [];
-  for (let i = 0; i <= teeth; i++) {
-    const t = i / teeth, y = -l * t, half = Math.sin(Math.PI * Math.pow(t, .8)) * w / 2;
-    const bump = i % 2 ? 0 : 5 * Math.sin(Math.PI * t);
-    pts.push([half + bump, y]);
-  }
-  const right = pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L');
-  const left = pts.slice().reverse().map(([x, y]) => `${(-x).toFixed(1)} ${y.toFixed(1)}`).join('L');
-  return `M0 0L${right}L${left}Z`;
-}
-
-/* 원물 네 가지 선화 */
-const BOTANICALS = {
-  banaba: `<svg viewBox="0 0 200 200" aria-hidden="true"><path class="stem" d="M36 176C80 140 118 100 168 28"/>
-    ${leaf(66, 150, 58, 30, -48, 'lf')}${leaf(92, 124, 62, 32, 56, 'lf')}${leaf(118, 92, 60, 30, -36, 'lf')}${leaf(140, 66, 52, 27, 64, 'lf')}${leaf(164, 34, 42, 22, 4, 'lf')}</svg>`,
-  tuber: `<svg viewBox="0 0 200 200" aria-hidden="true">
-    <path class="body" d="M44 122C30 92 58 70 82 80C92 58 124 56 134 76C156 70 178 92 166 116C182 134 164 162 136 156C122 174 88 172 78 156C52 164 30 148 44 122Z"/>
-    <path class="line" d="M66 104q6 -6 12 0M104 92q6 -6 12 0M138 110q6 -6 12 0M96 134q6 -6 12 0M70 140q5 -5 10 0M126 138q5 -5 10 0"/>
-    <path class="stem" d="M106 74C104 56 112 42 124 34"/>${leaf(124, 34, 30, 14, 50, 'lf')}</svg>`,
-  melon: `<svg viewBox="0 0 200 200" aria-hidden="true">
-    <path class="body" d="M34 160C40 104 92 50 150 34C170 30 178 46 166 62C136 112 94 154 48 172C36 176 30 170 34 160Z"/>
-    <path class="line" d="M46 160C70 120 110 80 156 46M58 166C88 132 124 98 162 60M42 146C60 110 96 74 140 44"/>
-    <g class="dots">${Array.from({ length: 14 }, (_, i) => { const t = (i + 1) / 15; return `<circle cx="${(40 + 120 * t).toFixed(0)}" cy="${(160 - 118 * t + (i % 2 ? 8 : -6)).toFixed(0)}" r="2.6"/>`; }).join('')}</g>
-    <path class="stem" d="M160 40C170 26 182 22 190 24"/></svg>`,
-  hydrangea: `<svg viewBox="0 0 200 200" aria-hidden="true"><g transform="translate(100 184) rotate(-14)">
-    <path class="body" d="${serratedLeaf(160, 96, 22)}"/>
-    <path class="line" d="M0 -4V-150M0 -40L-30 -66M0 -40L30 -66M0 -78L-32 -102M0 -78L32 -102M0 -112L-22 -130M0 -112L22 -130"/></g>
-    <path class="stem" d="M100 184L94 198"/></svg>`,
-};
-
 /* 상품 사진 */
 function photo(id) {
-  const [f, alt] = PHOTO[id] || [];
+  const [f, alt] = PHOTO[id] || PHOTO.set3;
   if (PRODUCT_PHOTOS) return `<img src="images/${id}.jpg" alt="${PRODUCTS[id].name}" loading="lazy" onerror="this.remove()">`;
-  return f ? `<img src="images/stock/${f}" alt="${alt}" loading="lazy">` : '';
+  return `<img src="images/stock/${f}" alt="${alt}" loading="lazy">`;
 }
-
-/* 촬영 스튜디오처럼 색 배경 위에 상품을 세워요 */
+/* 사진 타일 */
 function stage(id, opts = {}) {
   const p = PRODUCTS[id];
-  const tone = p.tone || p.tones[1] || p.tones[0];
-  const flags = opts.plain ? '' : p.flags.map(f => `<span class="flag${f === 'BEST' ? ' best' : ''}">${f}</span>`).join('');
-  return `<div class="stage photo${p.tones ? ' is-set' : ''}" data-tone="${tone}">
-    ${photo(id)}
-    ${flags ? `<div class="flags">${flags}</div>` : ''}
-  </div>`;
+  const flags = opts.plain ? '' : p.flags.map(f => `<span class="flag">${f}</span>`).join('');
+  return `<div class="stage photo" data-tone="${p.tone}">${photo(id)}${flags ? `<div class="flags">${flags}</div>` : ''}</div>`;
 }
-
+const fullName = p => (p.nick ? p.nick + ' · ' : '') + p.name;
 function names(p) {
-  return p.nick ? `<p class="pline"><span class="dot" data-tone="${p.tone}"></span>${p.nick} · ${p.line}</p>` : `<p class="pline"><span class="dot" data-tone="${p.tone || 'pink'}"></span>${p.tags[0] || 'SET'}</p>`;
+  return `<p class="pline"><span class="dot" data-tone="${p.tone}"></span>${p.nick ? p.nick + ' · ' : ''}${p.line}</p>`;
 }
-
-/* 상세 시안이 있는 상품은 이름을 링크로 */
 function nameLink(p) {
   return p.page ? `<a class="pname-link" href="${p.page}">${p.name}</a>` : p.name;
 }
-
 function priceLine(p) {
   const pct = off(p);
-  return `<p class="price">${pct ? `<em>${pct}%</em>` : ''}<b>${won(p.price)}</b>${p.was ? `<s>${won(p.was)}</s>` : ''}</p>`;
+  return `<p class="price"><b>${won(p.price)}</b>${p.was ? `<s>${won(p.was)}</s>` : ''}${pct ? `<em>${pct}%</em>` : ''}</p>`;
 }
-
-/* 상품 카드: 스튜디오 그림 + 번호 + 이름 + 가격 + 담기 */
-function card(id, i) {
+/* 상품 카드: 사진 + 이름·가격 + 원료 + 담기 */
+function card(id) {
   const p = PRODUCTS[id];
   return `<article class="pcard">
     ${stage(id)}
     <div class="pmeta">
-      <div class="ptop">${names(p)}${i ? `<span class="no">N°${String(i).padStart(2, '0')}</span>` : ''}</div>
-      <h3 class="pname">${nameLink(p)}</h3>
-      <p class="when">${p.when}</p>
-      <div class="pfoot">${priceLine(p)}<button type="button" class="add" data-add="${id}" aria-label="${p.name} 담기">담기 +</button></div>
+      ${names(p)}
+      <div class="prow"><h3 class="pname">${nameLink(p)}</h3>${priceLine(p)}</div>
+      <p class="when">${p.made}${p.caffeine ? ' · ' + p.caffeine : ''}</p>
     </div>
+    <button type="button" class="btn line add" data-add="${id}" aria-label="${fullName(p)} 담기">담기</button>
   </article>`;
 }
+const starsHTML = n => `<span class="stars" role="img" aria-label="별점 5점 중 ${n}점">${'★'.repeat(n)}<i>${'★'.repeat(5 - n)}</i></span>`;
 
 /* 주소 옵션: ?notes 개선 포인트, ?c= 광고 랜딩 */
 /* 주소 뒤의 ?값: 주소로 전달되면 그대로 쓰고, 전달되지 않는 미리보기 환경에서는
@@ -379,7 +204,7 @@ if (!calm) document.documentElement.classList.add('motion');
    - 쿠폰 받기 → 가입 창(아무거나 입력해도 가입) → 1만원 쿠폰. 남은 시간이 1초마다 줄어요
    ========================================================= */
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const thumb = id => { const p = PRODUCTS[id]; return `<span class="thumb" aria-hidden="true" data-tone="${p.tone || p.tones[1]}">${photo(id)}</span>`; };
+const thumb = id => `<span class="thumb" aria-hidden="true">${photo(id)}</span>`;
 const shipText = pr => (pr.shipping ? won(pr.shipping) : pr.freeWhy === 'first' ? '무료 · 첫 주문' : '무료');
 const X_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 const OA = window.OrderAPI;
@@ -398,7 +223,7 @@ if (OA) {
     const head = `<div class="drawer-head"><h2 id="cart-title">장바구니 <span>${OA.cart.count()}</span></h2><button type="button" class="icon-btn" data-close aria-label="장바구니 닫기">${X_ICON}</button></div>`;
     if (!ls.length) { $('cart-in').innerHTML = head + '<p class="cart-empty">장바구니가 비어 있어요.</p><a class="btn line" href="mockup.html#lineup" data-close>지킴차 보러 가기</a>'; return; }
     $('cart-in').innerHTML = `${head}
-      <ul class="cart-lines">${ls.map(l => `<li data-id="${l.id}">${thumb(l.id)}<div><p class="nm">${PRODUCTS[l.id].nick ? PRODUCTS[l.id].nick + ' · ' : ''}${l.name}</p><p class="pr">${won(l.price * l.qty)}</p>${qtyBox(l)}</div></li>`).join('')}</ul>
+      <ul class="cart-lines">${ls.map(l => `<li data-id="${l.id}">${thumb(l.id)}<div><p class="nm">${fullName(PRODUCTS[l.id])}</p><p class="pr">${won(l.price * l.qty)}</p>${qtyBox(l)}</div></li>`).join('')}</ul>
       <div class="cart-eta"><p class="eta-main"><b>${q.text}</b></p>
         <p class="eta-sub">${q.region.sido} 기준 택배 · ${q.cutoffLabel} · <button type="button" class="linkish" data-zip>지역 바꾸기</button></p>
         <form class="zip-mini" id="zip-mini" hidden><label class="sr-only" for="zip-in">우편번호</label><input id="zip-in" inputmode="numeric" maxlength="5" placeholder="우편번호 5자리" autocomplete="postal-code"><button type="submit" class="btn sm">확인</button></form></div>
