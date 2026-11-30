@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>닥터아담 메인 개선 시안</title>
+<title>닥터아담 메인 시안</title>
 <link rel="stylesheet" href="shop.css">
 </head>
-<body>
+<body class="home">
 
 <aside class="studio-bar" aria-label="포트폴리오 안내">
   <div class="wrap studio-inner">
-    <span><a class="back" href="index.html">← 분석 보기</a> · 비공식 포트폴리오 시안</span>
+    <span><a class="back" href="index.html">← 분석 보기</a> · 비공식 포트폴리오 시안 · 가상 브랜드</span>
     <button type="button" id="notes-toggle" aria-pressed="false">개선 포인트 보기</button>
   </div>
 </aside>
 
 <aside class="announce" aria-label="혜택 안내">
-  <p><button type="button" class="announce-btn" data-join>1분 회원가입하고 <b>1만원 쿠폰</b> 바로 받기</button></p>
+  <p><button type="button" class="announce-btn" data-join>회원가입하면 1만원 쿠폰 · 첫 주문 무료배송</button></p>
 </aside>
 
 <header class="site-header">
@@ -24,193 +24,115 @@
     <button type="button" class="icon-btn" id="menu-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
     </button>
-    <a class="logo" href="#top">Dr.Adam</a>
+    <a class="logo" href="#top">DR.ADAM</a>
     <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
-      <a href="#lineup">지킴차</a>
-      <a href="#sets">세트·선물</a>
-      <a href="#new">지킴쉐이크</a>
-      <a href="#origin">원물 이야기</a>
-      <a href="#routine">하루 루틴</a>
+      <a href="#values">한 잔 고르기</a>
+      <a href="#shop">차</a>
+      <a href="#routine">정기배송</a>
+      <a href="#reviews">후기</a>
     </nav>
     <div class="header-right">
       <a class="text-link" href="#join" data-join>로그인</a>
       <button type="button" class="icon-btn cart-btn" aria-label="장바구니 열기" data-cart>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.1 10.3a2 2 0 0 1-2 1.7H8.1a2 2 0 0 1-2-1.7L5 8z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg><span class="cart-count" id="cart-count" hidden>0</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.1 10.3a2 2 0 0 1-2 1.7H8.1a2 2 0 0 1-2-1.7L5 8z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg>
+        <span class="cart-count" id="cart-count" hidden>0</span>
       </button>
     </div>
   </div>
 </header>
 
-<aside class="facts-band" aria-label="지킴차 한 줄 정보">
-  <ul tabindex="0"><li>바나바잎·돼지감자·여주·수국잎</li><li>약국 입점</li><li>식후 혈당 기능성 PET 출시</li><li>아침 근무 전 · 오후 근무 전 · 잠들기 전</li></ul>
-</aside>
+<main id="top">
 
-<main>
-
-  <!-- [수정] 히어로 문구 -->
-  <section class="hero" id="top" data-note>
-    <div class="wrap">
-      <div class="hero-grid">
-        <div class="hero-copy" data-reveal>
-          <p class="kicker"><em>N°01</em>일하는 날을 위한 지킴차</p>
-          <h1>일하는 하루,<br>세 번의 한 잔</h1>
-          <p class="lede">아침 근무 전, 오후 근무 전, 그리고 잠들기 전.<br>하루의 시작과 고비, 마무리에 맞춘 원물 차예요.</p>
-          <div class="cta-row">
-            <a class="btn" href="#finder">내 지킴차 찾기 <span id="arrow1"></span></a>
-            <a class="tlink" href="#lineup">3종 라인업 보기</a>
-          </div>
-          <div class="hero-quiz">
-            <p><em>Quick pick</em>지금 가장 신경 쓰이는 건?</p>
-            <div class="hero-chips" id="hero-chips" role="group" aria-label="고민으로 바로 고르기"></div>
-          </div>
-        </div>
-        <figure class="hero-photo" data-reveal="late">
-          <img src="images/stock/tea_bowl.jpg" alt="유리 그릇에 담긴 찻빛 차 한 잔" fetchpriority="high">
-          
-          <figcaption><span>핑키 · 당당지킴</span><a href="product.html">슈가오프 레시피 보기</a></figcaption>
-        </figure>
+  <!-- 1. 첫 화면: 사진 한 장 + 약속 한 문장 -->
+  <section class="h-hero" data-note>
+    <div class="h-hero-photo"><img src="images/stock/tea_pour_glass.jpg" alt="유리 주전자에서 잔으로 따르는 붉은빛 차" fetchpriority="high"></div>
+    <div class="wrap h-hero-text">
+      <h1>챙기는 수고는 저희가 할게요.<br>한 잔만 드세요.</h1>
+      <p>일, 피부, 나이, 잠. 중요한 줄 알면서도 매일 챙기기는 어려워요. 닥터아담은 무엇을 언제 마실지 정해 드리고, 다 마실 때쯤 다시 보내 드려요.</p>
+      <div class="h-actions">
+        <a class="btn" href="#values">내 한 잔 고르기</a>
+        <a class="btn line" href="#routine">정기배송 보기</a>
       </div>
-      <p class="note" hidden><b>개선 ①</b> 할인 문구 대신 ‘일하는 하루, 세 번의 한 잔’이라는 사용 장면을 첫 화면에 먼저 보여 줘요. 아침 근무 전·오후 근무 전·잠들기 전으로 마실 때를 정해, 숏폼 광고와 첫 화면이 같은 이야기를 하게 했어요.</p>
+      <p class="note" hidden><b>개선 ①</b> 첫 화면에서 쿠폰 대신 약속 한 문장을 말해요. 사람들이 돈을 내는 까닭은 차 자체보다 ‘매일 챙기는 수고를 덜어 주는 것’이라고 보고, 이 문장을 사이트 전체의 기준으로 삼았어요. 근거는 <a href="index.html#values">분석 페이지의 가치 조사</a>에 있어요.</p>
     </div>
   </section>
 
-  <section class="sec finder" id="finder" data-tone="pink" data-note>
+  <!-- 2. 가치로 고르기 -->
+  <section class="h-sec" id="values" data-note>
     <div class="wrap">
-      <div class="finder-grid">
-        <div data-reveal>
-          <p class="kicker"><em>N°02</em>맞춤 케어레시피</p>
-          <h2 class="title">요즘 가장 신경 쓰이는 건 무엇인가요?</h2>
-          <p class="sub">하나만 고르면 지금 나에게 맞는 지킴차를 알려 드려요.</p>
-          <ol class="choices" id="choices" aria-label="고민 고르기"></ol>
-        </div>
-        <div class="result" id="finder-result" aria-live="polite"></div>
-      </div>
-      <p class="note" hidden><b>개선 ②</b> 원래 아래쪽에 있던 '맞춤 케어레시피'를 히어로 바로 아래로 올렸어요. 고민을 하나 고르면 맞는 차와 가격이 바로 나오고, 결과 배경이 그 차의 색으로 바뀌어요.</p>
-      <p class="note" hidden><b>개선 ⑦</b> 광고 링크 끝에 고민을 붙이면(예: <code>?c=swell</code>) 그 고민의 결과가 열린 채로 이 자리에서 시작해요. 붓기 광고를 보고 온 사람은 옐로부터 보게 되고, 소재마다 퀴즈→상품 이동률을 따로 잴 수 있어요. <a href="?c=swell&amp;notes">붓기 광고로 들어온 화면 보기</a></p>
-      <p class="note" hidden><b>개선 ⑨</b> 퀴즈를 두 단계로 늘렸어요. 고민 다음에 '언제 마실지'를 고르면 내 루틴과 같이 마실 차를 보여 줘요. 고른 시간은 재구매 메시지의 발송 시간과 문구에 그대로 써요. <a href="crm.html">재구매 메시지 설계 보기</a></p>
+      <h2 class="h-title">무엇을 챙기고 싶으세요?</h2>
+      <p class="h-sub">하나를 고르면 맞는 한 잔과 마시는 때를 알려 드려요.</p>
+      <div class="h-tabs" id="value-tabs" role="tablist" aria-label="챙기고 싶은 것"></div>
+      <div class="h-pick" id="value-panel" role="tabpanel"></div>
+      <p class="note" hidden><b>개선 ②</b> 상품 이름이 아니라 고객이 바라는 것(일·피부·나이·잠)으로 고르게 했어요. 광고마다 <code>?c=work</code>처럼 주소를 달면 그 탭이 열린 채로 시작해서, 광고에서 본 이야기가 첫 화면에서 이어져요.</p>
+      <p class="note" hidden><b>표현 기준</b> ‘나이’ 탭에 ‘노화방지’·‘저속노화’라고 쓰지 않았어요. 식약처가 일반 식품의 이런 광고를 적발하고 있어서예요(<a href="https://www.segye.com/newsView/20260611510595" target="_blank" rel="noopener">세계일보</a>). 한 잔의 효과를 약속하지 않고, 원료에 대해 식약처가 인정한 문구와 연구 결과만 출처와 함께 적어요.</p>
     </div>
   </section>
 
-  <section class="sec" id="lineup" data-note>
-    <div class="wrap">
-      <div class="sec-head split" data-reveal>
-        <div>
-          <p class="kicker"><em>N°03</em>지킴차 3종 라인업</p>
-          <h2 class="title">색으로 기억하고,<br>고민으로 고르세요</h2>
-        </div>
-        <p class="sub">핑키는 당당지킴, 옐로는 라인지킴, 까미는 버닝지킴이에요. 색 이름과 기능 이름을 늘 함께 적어요.</p>
+  <!-- 3. 수고를 더는 네 가지 -->
+  <section class="h-sec h-band" id="service" data-note>
+    <div class="wrap h-split">
+      <div>
+        <h2 class="h-title">매일 챙기기 어려운 까닭을<br>하나씩 없앴어요</h2>
+        <p class="h-sub">좋은 습관이 끊기는 건 의지가 약해서가 아니라 챙길 게 많아서예요.</p>
       </div>
-      <div class="rail" id="lineup-grid" data-reveal></div>
-      <p class="note" hidden><b>개선 ③</b> 색 이름(핑키·옐로·까미)과 기능 이름(당당·라인·버닝지킴)을 항상 함께 적었어요. 상품 목록과 세트 배너에서 다른 이름을 봐도 같은 제품이라는 걸 바로 알 수 있게 하려는 거예요.</p>
+      <dl class="h-list">
+        <div><dt>고르기</dt><dd>성분표를 비교하지 않아도 돼요. 챙기고 싶은 것 하나만 고르면 30초 안에 끝나요.</dd></div>
+        <div><dt>기억하기</dt><dd>아침 근무 전, 오후 근무 전, 잠들기 전. 마시는 때가 정해져 있어서 따로 계획을 세울 필요가 없어요.</dd></div>
+        <div><dt>다시 사기</dt><dd>다 마실 때쯤 알아서 도착해요. 바쁜 달에는 한 번 건너뛰고, 언제든 해지할 수 있어요.</dd></div>
+        <div><dt>기다리기</dt><dd>결제하면 ‘○월 ○일 오후 4시까지’처럼 도착 시각을 정시로 약속해요.</dd></div>
+      </dl>
+    </div>
+    <div class="wrap"><p class="note" hidden><b>개선 ③</b> 브랜드가 대신 해 주는 일을 네 가지로 적었어요. 고르기(가치 탭), 기억하기(마시는 때 이름), 다시 사기(정기배송), 기다리기(도착 시각 약속)가 각각 화면의 기능과 이어져요.</p></div>
+  </section>
+
+  <!-- 4. 상품 -->
+  <section class="h-sec" id="shop" data-note>
+    <div class="wrap">
+      <div class="h-head"><h2 class="h-title">네 가지 차</h2><p class="h-sub">한 상자 30포 · 19,800원</p></div>
+      <div class="h-grid" id="shop-grid"></div>
+      <p class="note" hidden><b>개선 ④</b> 상품 이름을 ‘색 별명 · 마시는 때 · 원료 이름’ 세 가지로 통일했어요. 원본은 색 이름, 레시피 이름, 기능 이름이 따로 있어 처음 온 사람이 고르기 어려웠어요. ‘담기’를 누르면 장바구니에서 금액과 도착 예정 시각을 바로 볼 수 있어요.</p>
     </div>
   </section>
 
-  <section class="statement">
-    <div class="wrap st-grid">
-      <div data-reveal>
-        <p>알약이 아닌 <em>차</em>로,<br>관리가 아닌 <em>습관</em>으로.</p>
-        <small>A daily ritual, not a prescription.</small>
-      </div>
-      <figure class="st-photo" data-reveal="late"><img src="images/stock/tea_glass_bag.jpg" alt="티백을 우린 유리잔의 차" loading="lazy"></figure>
-    </div>
-  </section>
-
-  <!-- [수정] 원물 소개 -->
-  <section class="sec origin" id="origin" data-note>
-    <div class="wrap">
-      <div class="sec-head split" data-reveal>
-        <div>
-          <p class="kicker"><em>N°04</em>원물 이야기</p>
-          <h2 class="title">한 잔에 담긴<br>네 가지 원물</h2>
-        </div>
-        <p class="sub">당케어 지킴차는 이 네 가지 원물을 한 잔에 담았어요.</p>
-      </div>
-      <div class="botanicals" data-reveal>
-        <figure class="botanical"><div class="art photo"><img src="images/stock/banaba.jpg" alt="바나바 나무의 잎" loading="lazy"></div><span class="n">01</span><h3>바나바잎</h3><p class="latin">Banaba leaf</p><p class="desc">필리핀 등 동남아시아에서 오래전부터 차로 우려 마셔 온 잎이에요.</p><div class="effect"><b>원료 효능</b><ul><li>식후 혈당 상승 억제에 도움을 줄 수 있음</li></ul></div><p class="srcs">출처 <a href="https://www.kpanews.co.kr/news/articleView.html?idxno=536999" target="_blank" rel="noopener">약사공론 · 바나바잎 추출물(식약처 고시형)</a></p></figure>
-        <figure class="botanical"><div class="art photo"><img src="images/stock/tuber.jpg" alt="흙이 묻은 돼지감자" loading="lazy"></div><span class="n">02</span><h3>돼지감자</h3><p class="latin">Jerusalem artichoke</p><p class="desc">‘뚱딴지’라고도 부르는 국화과 뿌리채소예요. 구수한 맛을 더해요.</p><div class="effect"><b>원료 효능</b><ul><li>혈중 콜레스테롤 개선에 도움을 줄 수 있음</li><li>식후 혈당 상승 억제에 도움을 줄 수 있음</li><li>배변 활동 원활에 도움을 줄 수 있음</li></ul></div><p class="srcs">출처 <a href="https://www.khff.or.kr/assets/extra/hfood/01.pdf" target="_blank" rel="noopener">식약처 · 이눌린/치커리추출물(고시형)</a> · <a href="https://www.rda.go.kr/board/board.do?boardId=farmprmninfo&prgId=day_farmprmninfoEntry&mode=updateCnt&dataNo=100000759712" target="_blank" rel="noopener">농촌진흥청 · 돼지감자의 이눌린</a></p></figure>
-        <figure class="botanical"><div class="art photo"><img src="images/stock/melon.jpg" alt="덩굴에 달린 초록 여주" loading="lazy"></div><span class="n">03</span><h3>여주</h3><p class="latin">Bitter melon</p><p class="desc">울퉁불퉁한 겉모양과 쌉싸름한 맛이 특징인 박과 열매예요.</p><div class="effect"><b>원료 효능</b><ul><li>식후 혈당 상승 억제에 도움을 줄 수 있음</li></ul></div><p class="srcs">출처 <a href="https://www.pharmnews.com/news/articleView.html?idxno=102247" target="_blank" rel="noopener">팜뉴스 · 미숙여주주정추출분말(식약처 개별인정)</a></p></figure>
-        <figure class="botanical"><div class="art photo"><img src="images/stock/hydrangea.jpg" alt="수국의 잎과 꽃" loading="lazy"></div><span class="n">04</span><h3>수국잎</h3><p class="latin">Hydrangea leaf</p><p class="desc">설탕 없이도 은은한 단맛이 나는 잎이에요.</p><div class="effect"><b>원료 효능</b><ul><li>체지방 감소에 도움을 줄 수 있음</li><li>피부 보습에 도움을 줄 수 있음</li><li>자외선에 의한 피부 손상으로부터 피부 건강 유지에 도움을 줄 수 있음</li></ul></div><p class="srcs">출처 <a href="https://cosmorning.com/news/article.html?no=42983" target="_blank" rel="noopener">코스모닝 · 수국잎 열수추출물(식약처 개별인정)</a></p></figure>
-      </div>
-      <p class="origin-note">식약처가 인정한 원료 효능이에요. 인정은 정해진 원료 형태와 섭취량을 기준으로 하기 때문에 지킴차 한 잔의 효과를 뜻하지 않아요. 지킴차는 건강기능식품이 아닌 일반 식품(침출차)이에요.</p>
-      <p class="note" hidden><b>개선 ⑤</b> 원물마다 식약처가 인정한 원료 효능만 짧게 적고 출처를 달았어요. 인정받은 원료 형태(추출물 등)는 출처 이름에 밝혔어요. [확인 필요] 달밤의 카페인 여부는 제품 정보로 확인이 필요해요.</p>
-    </div>
-  </section>
-
-  <section class="sec ritual" id="routine" data-note>
-    <div class="wrap">
-      <div class="sec-head split" data-reveal>
-        <div>
-          <p class="kicker"><em>N°05</em>하루 루틴</p>
-          <h2 class="title">한 잔마다,<br>담긴 원료와 근거</h2>
-        </div>
-        <p class="sub">아침 근무 전, 오후 근무 전, 잠들기 전. 한 잔에 담긴 원료의 식약처 인정 내용과 연구 결과를 근거와 함께 적었어요.</p>
-      </div>
-      <ol class="timeline" id="routine-list" data-reveal></ol>
-      <p class="fine-print">원료에 대한 식약처 인정 내용과 연구 결과예요. 지킴차는 건강기능식품이 아닌 일반 식품(침출차)이라, 한 잔의 효과를 뜻하지 않아요.</p>
-      <div class="ritual-foot">
-        <div class="deal" id="routine-deal" aria-live="off"></div>
-        <div class="deal-actions">
+  <!-- 5. 하루 루틴 정기배송 -->
+  <section class="h-sec h-band" id="routine" data-note>
+    <div class="wrap h-split">
+      <div>
+        <h2 class="h-title">하루 세 잔 정기배송</h2>
+        <p class="h-sub">세 가지 차가 4주마다 한 번에 와요. 배송비는 늘 무료예요.</p>
+        <div class="deal" id="routine-deal"></div>
+        <div class="h-actions">
+          <a class="btn" href="checkout.html?type=sub&amp;items=yellow,pink,moon">정기배송 시작하기</a>
           <button type="button" class="btn line" data-join>쿠폰 받기</button>
-          <a class="btn" href="checkout.html?type=sub&amp;items=yellow,pink,moon">루틴 정기배송 알아보기 <span class="arrow-slot"></span></a>
         </div>
       </div>
-      <p class="note" hidden><b>쿠폰 전략</b> 낱개 합계 옆에 가입 쿠폰을 쓴 값(59,400원 → 49,400원)을 함께 보여 줘요. 쿠폰은 받은 때부터 28시간만 쓸 수 있고 남은 시간이 1초마다 줄어서, 가입한 사람이 바로 첫 구매로 넘어오게 해요. 쿠폰 금액은 시안 가정이에요.</p>
-      <p class="note" hidden><b>표현 기준</b> 지킴차는 일반 식품이라 효과를 한 잔의 효과로 단정하지 않아요. 식약처가 인정한 기능성은 원료 이름과 인정 문구를 그대로 쓰고, 인정되지 않은 내용은 ‘~했다는 연구 결과가 있어요’로 연구 조건(섭취량·기간·대상)과 함께 옮겨요. 질병 이름은 쓰지 않고, 건강기능식품이 아니라는 안내를 붙여요(식품표시광고법 제8조).</p>
-      <p class="note" hidden><b>개선 ⑧</b> 2025년 약 35억 원에서 2026년 60억 원으로 가려면, 광고로 새 고객만 늘리는 방법은 광고비도 같이 커져요. 그래서 '언제 마실지'를 정해 주는 하루 루틴과 정기배송 자리를 메인에 두어 두 번째 구매를 늘리려는 거예요. 정기배송 할인율은 2~3안을 테스트해서 정해요.</p>
+      <ol class="h-routine" id="routine-list"></ol>
+    </div>
+    <div class="wrap">
+      <p class="note" hidden><b>개선 ⑤</b> 낱개 합계 옆에 가입 쿠폰을 쓴 값(59,400원 → 49,400원)을 함께 보여 줘요. 쿠폰은 받은 때부터 28시간만 쓸 수 있고 남은 시간이 1초마다 줄어서, 가입한 사람이 바로 첫 구매로 넘어오게 해요. 쿠폰 금액은 시안 가정이에요.</p>
     </div>
   </section>
 
-  <section class="sec" id="reviews" data-note>
+  <!-- 6. 후기 -->
+  <section class="h-sec" id="reviews" data-note>
     <div class="wrap">
-      <div class="sec-head split" data-reveal>
-        <div>
-          <p class="kicker"><em>N°06</em>고객 후기</p>
-          <h2 class="title">마셔 본 사람들의 15초</h2>
-        </div>
-        <p class="sub">하루 중 언제, 어떻게 마시는지 고객의 루틴을 짧은 영상으로 보여 드려요.</p>
-      </div>
-      <div class="reels" id="reels" data-reveal></div>
-      <p class="note" hidden><b>개선 ④</b> 메인 위쪽에 후기 영상 자리를 만들었어요. 리뷰 이벤트로 모은 실제 고객 영상을 넣어서, 배지만으로 하던 설득에 사람이 직접 보여 주는 신뢰를 더하려는 거예요.</p>
+      <div class="h-head"><h2 class="h-title">먼저 마셔 본 분들</h2><p class="h-sub"><span class="sample-tag">예시</span> 아래 후기와 별점은 시안을 위해 지어낸 가상 내용이에요.</p></div>
+      <div class="h-reviews" id="review-list"></div>
+      <p class="note" hidden><b>개선 ⑥</b> 후기는 맛, 습관, 배송 이야기만 골라 보여 줘요. ‘살이 빠졌다’ 같은 몸의 변화를 말하는 체험담은 광고에 쓰면 소비자 기만 광고가 될 수 있어서 넣지 않았어요. 실제 운영에서는 구매 확인된 후기만 싣고 날짜를 함께 보여 줘요.</p>
     </div>
   </section>
 
-  <section class="sec" id="new" style="padding-top: 0">
+  <!-- 개선 포인트 모드에서만 보이는 검증 계획 -->
+  <section class="h-sec h-band notes-only" hidden>
     <div class="wrap">
-      <div class="sec-head split" data-reveal>
-        <div>
-          <p class="kicker"><em>N°07</em>NEW · 가볍게 시작하기</p>
-          <h2 class="title">새로 나온 지킴차와<br>첫 체험 상품</h2>
-        </div>
-      </div>
-      <div class="grid4" id="new-grid" data-reveal></div>
-    </div>
-  </section>
-
-  <section class="sec" id="sets" style="background: var(--card); border-top: 1px solid var(--line)">
-    <div class="wrap">
-      <div class="sec-head split" data-reveal>
-        <div>
-          <p class="kicker"><em>N°08</em>SET · GIFT</p>
-          <h2 class="title">세트로 골고루 마셔 보기</h2>
-        </div>
-        <p class="sub">처음이라 고르기 어렵다면 세트로 시작해 보세요.</p>
-      </div>
-      <div class="sets-grid" id="set-grid" data-reveal></div>
-    </div>
-  </section>
-
-  <!-- 개선 포인트 보기를 켰을 때만 보이는 검증 계획 -->
-  <section class="sec verify notes-only" hidden>
-    <div class="wrap">
-      <p class="kicker"><em>Plan</em>개선 포인트 · 검증 계획</p>
-      <h2 class="title">이 시안이 효과가 있는지 확인하는 방법</h2>
-      <ul>
-        <li><b>비교 방식</b>기존 메인과 이 시안에 방문자를 절반씩 나눠 2주 동안 A/B 테스트</li>
-        <li><b>먼저 볼 지표</b>퀴즈 참여율, 퀴즈 결과에서 상품으로 넘어간 비율</li>
-        <li><b>최종 지표</b>첫 방문자의 첫 구매 전환율, 회원가입(가입 쿠폰) 비율과 쿠폰 사용률</li>
-        <li><b>광고와 연결</b>메타·틱톡 숏폼 광고마다 <code>?c=</code> 링크를 따로 달아, 소재별 퀴즈→상품 이동률과 첫 구매 전환율을 기존 메인 랜딩과 비교</li>
-        <li><b>재구매</b>첫 구매 후 30일·60일 재구매율, 루틴 정기배송 신청률</li>
-      </ul>
+      <h2 class="h-title">이 시안이 효과가 있는지 확인하는 방법</h2>
+      <dl class="h-list">
+        <div><dt>비교 방식</dt><dd>기존 메인과 이 시안에 방문자를 절반씩 나눠 A/B 테스트</dd></div>
+        <div><dt>먼저 볼 지표</dt><dd>가치 탭을 누른 비율, 탭에서 담기로 넘어간 비율</dd></div>
+        <div><dt>최종 지표</dt><dd>첫 방문자의 첫 구매 전환율, 회원가입 비율과 쿠폰 사용률, 정기배송 신청률</dd></div>
+        <div><dt>가정한 숫자</dt><dd>필요한 방문자 수와 기대 효과는 <a href="index.html#test">분석 페이지의 검증 계획</a>에 가정으로 적었어요.</dd></div>
+      </dl>
     </div>
   </section>
 
@@ -219,28 +141,18 @@
 <footer class="site-footer" id="footer">
   <div class="wrap">
     <div class="foot-grid">
-      <div>
-        <h2>닥터아담 고객센터</h2>
-        <p>주문량이 많아 전화 연결이 어려울 때는 1:1 문의하기에 남겨 주시면 더 빠르게 답변드려요.</p>
-      </div>
-      <div>
-        <h2>쇼핑</h2>
-        <ul><li><a href="#lineup">지킴차</a></li><li><a href="#sets">세트·선물</a></li><li><a href="#new">지킴쉐이크</a></li></ul>
-      </div>
-      <div>
-        <h2>브랜드</h2>
-        <ul><li><a href="#origin">원물 이야기</a></li><li><a href="#routine">하루 루틴</a></li><li><a href="#footer">B2B 문의</a></li></ul>
-      </div>
+      <div><h2>고객센터</h2><p>평일 오전 10시 ~ 오후 5시</p><p>1:1 문의에 남겨 주시면 더 빠르게 답해 드려요.</p></div>
+      <div><h2>쇼핑</h2><ul><li><a href="#values">한 잔 고르기</a></li><li><a href="#shop">네 가지 차</a></li><li><a href="#routine">하루 세 잔 정기배송</a></li></ul></div>
+      <div><h2>안내</h2><ul><li><a href="checkout.html">주문서</a></li><li><a href="product.html">핑키 상세</a></li><li><a href="index.html">포트폴리오 분석</a></li></ul></div>
     </div>
-    <p class="note" hidden><b>개선 ⑥</b> 모바일에서는 화면 아래 '내 지킴차 찾기'와 '쿠폰 받기' 버튼이 스크롤해도 계속 보여요. 광고를 보고 들어온 사람이 어디에 있든 한 번에 다음 행동으로 넘어가게 하려는 장치예요.</p>
-    <p class="disclaimer">이 페이지는 장민욱이 포트폴리오용으로 만든 비공식 개선 시안입니다. 실제 브랜드의 사이트가 아니며, 담기·주문·결제·회원가입은 이 브라우저 안에서만 동작하고 실제로 처리되지 않습니다. 닥터아담·아담웍스와 상품 이름은 실제 브랜드에서 바꾼 가상의 이름입니다. 가격은 2026년 10월 원본 자사몰 화면을 참고했어요. 찻잔·음료·원물 사진은 상품 사진이 아니라 Wikimedia Commons의 자유 라이선스 사진이에요(<a href="images/stock/CREDITS.md">출처</a>).</p>
-    <p class="wordmark" aria-hidden="true">Dr.Adam</p>
+    <p class="fine-print">차는 건강기능식품이 아닌 일반 식품(침출차)이에요. 원료에 대한 식약처 인정 내용과 연구 결과는 한 잔의 효과를 뜻하지 않아요. 질환이 있거나 약을 드시는 분, 임신·수유 중인 분은 전문가와 상담한 뒤 드세요.</p>
+    <p class="disclaimer">이 페이지는 장민욱이 포트폴리오용으로 만든 비공식 시안입니다. 닥터아담·아담웍스와 상품은 실제 브랜드를 바탕으로 이름과 구성을 바꾼 가상의 것이며, 담기·주문·결제·회원가입은 이 브라우저 안에서만 동작하고 실제로 처리되지 않습니다. 사진은 상품 사진이 아니라 Wikimedia Commons의 자유 라이선스 사진입니다(<a href="images/stock/CREDITS.md">출처</a>). 디자인은 Blue Bottle Coffee 공식 사이트를 직접 보고 배운 원칙을 따랐습니다(<a href="references.html">레퍼런스</a>).</p>
   </div>
 </footer>
 
 <aside class="dock" aria-label="빠른 메뉴">
   <button type="button" class="btn line" data-join>쿠폰 받기</button>
-  <a class="btn" href="#finder">내 지킴차 찾기</a>
+  <a class="btn" href="#values">내 한 잔 고르기</a>
 </aside>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
@@ -248,129 +160,75 @@
 <script src="order.js"></script>
 <script src="shop.js"></script>
 <script>
-/* 메인 시안 화면 그리기 — 상품 정보와 공통 코드는 shop.js */
-$('arrow1').outerHTML = ARROW;
-document.querySelectorAll('.arrow-slot').forEach(s => { s.outerHTML = ARROW; });
+/* ===== 메인 화면 ===== */
 
-/* 히어로 스튜디오 컷 */
+/* 가치 탭: 고르면 맞는 한 잔, 마시는 때, 원료 이야기를 보여 줘요 (?c=work 처럼 주소로도 열려요) */
+const tabsEl = $('value-tabs'), panelEl = $('value-panel');
+tabsEl.innerHTML = VALUES.map(v => `<button type="button" role="tab" id="tab-${v.id}" data-id="${v.id}" aria-selected="false" aria-controls="value-panel" tabindex="-1">${v.label}</button>`).join('');
+function showValue(id, focus) {
+  const v = valueOf(id) || VALUES[0], p = PRODUCTS[v.pick];
+  tabsEl.querySelectorAll('button').forEach(b => {
+    const on = b.dataset.id === v.id;
+    b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1;
+    if (on && focus) b.focus();
+  });
+  panelEl.setAttribute('aria-labelledby', 'tab-' + v.id);
+  panelEl.innerHTML = `
+    ${stage(v.pick, { plain: true })}
+    <div class="h-pick-body">
+      <p class="h-eyebrow">${p.line}에 한 잔</p>
+      <h3>${v.title}</h3>
+      <p class="h-lead">${v.lead}</p>
+      <div class="h-pick-buy">
+        <div><p class="pname">${p.nick} · ${nameLink(p)}</p><p class="when">${p.made} · ${p.caffeine}</p></div>
+        ${priceLine(p)}
+      </div>
+      <div class="h-actions">
+        <button type="button" class="btn" data-add="${v.pick}">담기</button>
+        <a class="btn line" href="checkout.html?type=sub&amp;items=${v.pick}">정기배송으로 받기</a>
+      </div>
+      <details class="h-facts">
+        <summary>원료 이야기와 근거</summary>
+        <ul>${v.facts.map(f => `<li>${f}</li>`).join('')}</ul>
+        <p class="srcs">근거 ${v.srcs.map(x => `<a href="${x.u}" target="_blank" rel="noopener">${x.s}</a>`).join(' · ')}</p>
+        <p class="hint">원료에 대한 내용이에요. 차는 일반 식품이라 한 잔의 효과를 뜻하지 않아요.</p>
+      </details>
+    </div>`;
+}
+tabsEl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) showValue(b.dataset.id); });
+tabsEl.addEventListener('keydown', e => {
+  const i = VALUES.findIndex(v => v.id === e.target.dataset.id);
+  if (i < 0 || !['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
+  e.preventDefault();
+  showValue(VALUES[(i + (e.key === 'ArrowRight' ? 1 : VALUES.length - 1)) % VALUES.length].id, true);
+});
+showValue(params.get('c'));
+if (params.get('c') && valueOf(params.get('c'))) $('values').scrollIntoView();
 
-$('lineup-grid').innerHTML = ['pink', 'yellow', 'black'].map((id, i) => card(id, i + 1)).join('');
-$('new-grid').innerHTML = ['moon', 'pet', 'lemon', 'shake'].map(id => card(id)).join('');
-$('set-grid').innerHTML = ['set3', 'set5'].map(id => {
-  const p = PRODUCTS[id];
-  const pct = off(p);
-  return `<article class="set-card pcard">
-    <div style="position: relative">${stage(id, { plain: true })}${pct ? `<span class="badge">${pct}%<small>OFF</small></span>` : ''}</div>
-    <div class="pmeta">
-      <div class="ptop">${names(p)}</div>
-      <h3 class="pname">${p.name}</h3>
-      <p class="when">${p.when}</p>
-      <div class="pfoot">${priceLine(p)}<button type="button" class="add" data-add="${id}">세트 담기 +</button></div>
-    </div>
-  </article>`;
-}).join('');
+/* 상품 네 가지 */
+$('shop-grid').innerHTML = ['yellow', 'pink', 'black', 'moon'].map(card).join('');
 
-document.querySelectorAll('[data-bot]').forEach(el => { el.innerHTML = BOTANICALS[el.dataset.bot]; });
-
-$('reels').innerHTML = REELS.map(r => `<article class="reel" data-tone="${r.tone}">
-  <span class="slot">후기 영상 자리</span>
-  <img class="reel-img" src="images/stock/${r.img}" alt="${r.alt}" loading="lazy">
-  <button type="button" class="play" aria-label="${r.title} 영상 재생" data-demo="실제 고객 후기 영상이 들어갈 자리예요.">${PLAY}</button>
-  <p class="cap">${r.title}<small>${r.when}</small></p>
-</article>`).join('');
-
+/* 하루 세 잔 */
 $('routine-list').innerHTML = ROUTINE.map(r => {
   const p = PRODUCTS[r.pick];
-  return `<li>
-    <p class="moment-label">${r.time}<span>한 잔</span></p>
-    ${stage(r.pick, { plain: true })}
-    <div class="pmeta">${names(p)}<h3 class="pname">${nameLink(p)}</h3><p class="when">${r.line}</p></div>
-    <div class="effect"><b>원료 효능 · 연구 결과</b><ul>${r.effects.map(e => `<li>${e}</li>`).join('')}</ul></div>
-    <p class="srcs">근거 ${r.srcs.map(x => `<a href="${x.u}" target="_blank" rel="noopener">${x.s}</a>`).join(' · ')}</p>
-  </li>`;
+  return `<li>${thumb(r.pick)}<div><p class="h-eyebrow">${r.time}</p><p class="pname">${p.nick} · ${p.name}</p><p class="when">${p.made}</p></div><p class="price"><b>${won(p.price)}</b></p></li>`;
 }).join('');
-/* 루틴 묶음 가격: 낱개 합계와 가입 쿠폰 적용가 */
-const routineTotal = ROUTINE.reduce((s, r) => s + PRODUCTS[r.pick].price, 0);
+const routineSum = ROUTINE.reduce((s, r) => s + PRODUCTS[r.pick].price, 0);
 function renderDeal() {
   const C = OrderAPI.POLICY.coupon, c = OrderAPI.coupons.valid();
-  $('routine-deal').innerHTML = `<p class="deal-was">세 가지를 낱개로 담으면 <s>${won(routineTotal)}</s></p>
-    <p class="deal-now">가입 쿠폰을 쓰면 <b>${won(routineTotal - C.amount)}</b></p>
+  $('routine-deal').innerHTML = `<p class="deal-was">세 가지를 낱개로 담으면 <s>${won(routineSum)}</s></p>
+    <p class="deal-now">가입 쿠폰을 쓰면 <b>${won(routineSum - C.amount)}</b></p>
     <p class="deal-sub">${c ? `내 쿠폰 · ${OrderAPI.couponEnds(c)} 사용 · <span data-coupon-left></span>` : `회원가입하면 바로 주는 ${won(C.amount)} 쿠폰 · 받은 때부터 ${C.hours}시간 안에 써요`}</p>`;
   if (window.tickCoupon) tickCoupon();
 }
 renderDeal();
 document.addEventListener('shop:change', renderDeal);
 
-/* 고민 퀴즈: 고른 차의 색으로 결과 배경이 바뀌어요 */
-const finderEl = $('finder');
-const choicesEl = $('choices');
-const resultEl = $('finder-result');
-choicesEl.innerHTML = CONCERNS.map((c, i) => `<li><button type="button" class="choice" data-id="${c.id}" aria-pressed="false"><span class="n">0${i + 1}</span><span>${c.label}</span>${ARROW}</button></li>`).join('');
-
-function showConcern(id) {
-  const c = CONCERNS.find(x => x.id === id) || CONCERNS[0];
-  const p = PRODUCTS[c.pick];
-  finderEl.dataset.tone = p.tone;
-  choicesEl.querySelectorAll('.choice').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === c.id)));
-  resultEl.innerHTML = `
-    ${stage(c.pick)}
-    <div>
-      <p class="result-kicker">지금 나에게 맞는 지킴차</p>
-      ${names(p)}
-      <h3>${p.name}</h3>
-      <p class="why">${c.why}</p>
-      <div class="result-cta">
-        ${priceLine(p)}
-        ${p.page ? `<a class="btn sm" href="${p.page}">이 차로 시작하기 ${ARROW}</a>` : `<button type="button" class="btn sm" data-add="${c.pick}">이 차 담기 ${ARROW}</button>`}
-      </div>
-    </div>
-    <div class="step2">
-      <p class="step2-q"><span>Step 2</span>${p.nick || p.short}를 언제 마실까요?</p>
-      <div class="times" role="group" aria-label="마실 때 고르기">
-        ${TIMES.map(t => `<button type="button" data-time="${t.id}" aria-pressed="false">${t.label}</button>`).join('')}
-      </div>
-      <div class="my-routine" id="my-routine" aria-live="polite"></div>
-    </div>`;
-  pickTime(c, c.time);
-}
-
-/* 퀴즈 2단계: 마실 때를 고르면 내 루틴과 같이 마실 차를 보여 줘요 */
-function pickTime(c, timeId) {
-  const p = PRODUCTS[c.pick];
-  const pair = PRODUCTS[c.pair];
-  const t = TIMES.find(x => x.id === timeId) || TIMES[0];
-  resultEl.querySelectorAll('.times button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.time === t.id)));
-  $('my-routine').innerHTML = `
-    <p class="mine"><b>내 루틴</b>${t.label}에 ${p.nick ? p.nick + ' · ' : ''}${p.name} 한 잔</p>
-    <p class="pair"><b>같이 마시면 좋은 차</b>${nameLink(pair)} <span>${pair.when}</span></p>
-    <button type="button" class="btn line sm" data-demo="시안이라 저장되지 않아요. 실제로는 고른 시간에 맞춰 첫 잔·재구매 메시지를 보내요.">이 루틴으로 알림 받기</button>`;
-}
-
-/* 히어로 안의 빠른 고르기 → 퀴즈 결과로 바로 */
-$('hero-chips').innerHTML = CONCERNS.map(c => `<button type="button" data-id="${c.id}">${c.label}</button>`).join('');
-$('hero-chips').addEventListener('click', e => {
-  const b = e.target.closest('button');
-  if (!b) return;
-  showConcern(b.dataset.id);
-  finderEl.scrollIntoView();
-});
-
-choicesEl.addEventListener('click', e => {
-  const b = e.target.closest('.choice');
-  if (b) showConcern(b.dataset.id);
-});
-resultEl.addEventListener('click', e => {
-  const b = e.target.closest('.times button');
-  if (!b) return;
-  const id = choicesEl.querySelector('.choice[aria-pressed="true"]').dataset.id;
-  pickTime(CONCERNS.find(c => c.id === id), b.dataset.time);
-});
-
-/* 광고 링크로 들어오면 고민을 미리 골라 둬요 (예: mockup.html?c=swell) */
-const landing = CONCERNS.some(c => c.id === params.get('c')) ? params.get('c') : null;
-showConcern(landing || 'sugar');
-reveal();
-if (landing) finderEl.scrollIntoView();
+/* 예시 후기 */
+$('review-list').innerHTML = REVIEWS.map(r => {
+  const p = PRODUCTS[r.pick];
+  return `<figure class="h-review">${starsHTML(r.stars)}<blockquote>${r.text}</blockquote><figcaption><b>${p.nick} · ${p.name}</b><span>${r.who} · 예시</span></figcaption></figure>`;
+}).join('');
 </script>
 </body>
 </html>
